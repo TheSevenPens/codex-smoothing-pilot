@@ -16,6 +16,9 @@ repository root. All asset URLs are relative, including modules, recordings and 
 specification. `.github/workflows/pages.yml` deploys the small static artifact after a merge
 to main, or a manual workflow dispatch; select **GitHub Actions** as the Pages source.
 A local repository-subpath check is automated; it is not proof of a live deployment.
+Pages is currently disabled; enabling it through this connection returned HTTP 403. An
+owner can publish the review branch via Settings → Pages → Deploy from a branch →
+`codex/issue-142-independent` → root, then switch to GitHub Actions after merging.
 
 The Sketch round and Careful round brush buttons each restore their own settings. B/E
 select the sketch brush/eraser tool. The Careful round brush button paints normally; E

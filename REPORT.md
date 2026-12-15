@@ -96,7 +96,9 @@ visible update fixed the test. No app behavior was changed to satisfy that asser
 
 A local subpath test establishes relative-URL compatibility. It does not establish live
 GitHub Pages publication. The repository's Pages API returned 404 during this run; the
-workflow and setup instructions are included. Live deployment and real pen acceptance must
+workflow and setup instructions are included. Attempting to enable Pages then returned
+HTTP 403, `Resource not accessible by integration`; no live deployment was possible with
+this connection. Live deployment and real pen acceptance must
 be recorded separately. `MANUAL.md` contains the unfilled real-pen worksheet.
 
 ### Chapter gaps from building
@@ -176,3 +178,17 @@ on 2026-12-15. Intake included the provenance decision. Final issue comments rec
 wall time and approximate category totals. No reliable fine-grained timer was available;
 these are estimates, and browser checks overlapped documentation. No earlier work in the
 original checkout is included in these estimates.
+
+## Delivery status
+
+[App PR #1](https://github.com/TheSevenPens/codex-smoothing-pilot/pull/1) is open.
+GitHub CI runs the same three verification commands. Pages enablement is blocked by the
+connection's HTTP 403; in repository Settings → Pages, an owner can choose Deploy from a
+branch, `codex/issue-142-independent`, root, to publish the review branch. After merging,
+use GitHub Actions for the included main-branch deployment workflow.
+
+Approximate active time: Part 1 building 6 min, checks 2 min, investigation 3 min, rework
+1 min; Part 2 writing 2 min and source comparison 1 min; Part 3 reporting/deployment
+investigation 3 min. Estimated elapsed about 20 min including intake; only the interval
+from the first explicit clock capture at 12:25 UTC is directly timestamped. Categories
+are estimates and overlap; no previous checkout work is counted.
