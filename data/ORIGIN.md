@@ -1,0 +1,1 @@
+Three unmodified recordings from [Stroke Corpus](https://github.com/TheSevenPens/StrokeCorpus), commit 80fc94d266694e9a35f3e14d1f1343b0be839155. Copyright their contributors, CC BY 4.0 (LICENSE). Normalization is performed at runtime; only contact readings are used.

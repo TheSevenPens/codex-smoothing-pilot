@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-15T12:32:11.758Z",
+  "checks": {
+    "SF1": {
+      "pass": true,
+      "fault": "neverOff",
+      "faultCaught": true,
+      "assertion": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 0.026776925664664053\n- 0.5\n"
+    },
+    "SF2": {
+      "pass": true,
+      "fault": "noEffect",
+      "faultCaught": true,
+      "assertion": "wobble must decrease with strength",
+      "detail": [
+        2.1186736546393465,
+        0.9534797554550423,
+        0.39376435772643115
+      ]
+    },
+    "SF3": {
+      "pass": true,
+      "fault": "timeLag",
+      "faultCaught": true,
+      "assertion": "The expression evaluated to a falsy value:\n\n  assert.ok(row[0]<row[1]&&row[1]<row[2])\n",
+      "detail": {
+        "speeds": [
+          40,
+          200,
+          800
+        ],
+        "strengths": [
+          10,
+          40,
+          80
+        ],
+        "lagPx": [
+          [
+            0.6000000000000085,
+            2.399999999999949,
+            4.799999999933448
+          ],
+          [
+            3,
+            12,
+            23.999999999666898
+          ],
+          [
+            12,
+            48,
+            95.99999999866759
+          ]
+        ]
+      }
+    },
+    "SF4": {
+      "pass": true,
+      "fault": "sampleRate",
+      "faultCaught": true,
+      "assertion": "100 and 200 Hz paths differ"
+    },
+    "SF5": {
+      "pass": true,
+      "fault": "coupled",
+      "faultCaught": true,
+      "assertion": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 0.5\n- 0.011718025751505212\n"
+    },
+    "SF6": {
+      "pass": true,
+      "fault": "globalBrush",
+      "faultCaught": true,
+      "assertion": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   79,\n+   62\n-   13,\n-   28\n  ]\n"
+    },
+    "SF7": {
+      "pass": true,
+      "fault": "shortEnd",
+      "faultCaught": true,
+      "assertion": "finish must reach last received contact after a lost report\n+ actual - expected\n\n+ 81.56407660854588\n- 0\n"
+    },
+    "SF8": {
+      "pass": true,
+      "fault": "roundCorner",
+      "faultCaught": true,
+      "assertion": "corner error 106.47952605320336 must be below 6 px",
+      "detail": 4.198379133400062
+    }
+  },
+  "corpus": [
+    {
+      "file": "cross-hatching-two-clocks-wacom-cintiq-24-20260916-190754.json",
+      "strokes": 42,
+      "pass": true
+    },
+    {
+      "file": "slow-landings-wacom-cintiq-24-20260916-192949.json",
+      "strokes": 5,
+      "pass": true
+    },
+    {
+      "file": "flick-endings-wacom-cintiq-24-20260916-202216.json",
+      "strokes": 13,
+      "pass": true
+    }
+  ]
+}

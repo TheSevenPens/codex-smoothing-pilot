@@ -1,0 +1,7 @@
+.lab-canvas {position:absolute;inset:0;width:100%;height:100%;touch-action:none;background:white;cursor:crosshair}
+.lab-aid {background:transparent;pointer-events:none}
+.lab-bar {position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:#f3f7f8;color:#182e32;border:1px solid #ccd9dc;border-radius:6px;font:12px system-ui;box-shadow:0 2px 8px #0001}
+.lab-bar select {max-width:230px;background:white;color:#182e32;border:1px solid #a5b9bf;padding:5px;border-radius:3px}
+.lab-bar button {background:#096b70;color:white;border:0;border-radius:3px;padding:6px 10px;cursor:pointer}
+.lab-bar button:disabled {opacity:.5;cursor:default}
+.lab-hint {flex-basis:100%;line-height:1.5;margin:0}.lab-raw {color:#737e88}.lab-smoothed {color:#096b70}
