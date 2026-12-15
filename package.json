@@ -1,0 +1,1 @@
+{"name":"smoothing-independent","private":true,"type":"module","scripts":{"test":"node tests/smoothing.mjs","test:shell":"node tests/conformance.mjs --root . --page / --tokens shell/spec/tokens.json --shots results/shell","test:ui":"node tests/browser.mjs","serve":"python3 -m http.server 3000 --bind 0.0.0.0"},"devDependencies":{"playwright":"^1.58.0"}}

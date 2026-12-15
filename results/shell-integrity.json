@@ -1,0 +1,19 @@
+{
+  "guideCommit": "de6cbdcf5f875b9e1fd7f788d95e86a08276bc2b",
+  "byteIdentical": [
+    "src/shell.js",
+    "src/icons.js",
+    "src/shell.css",
+    "src/tokens.js",
+    "src/bench.js",
+    "src/controls.js",
+    "src/commands.js",
+    "src/bench-host.js",
+    "src/replay.js",
+    "src/picker/picker.js",
+    "src/picker/colour.js",
+    "spec/tokens.json",
+    "spec/commands.json",
+    "spec/icons.json"
+  ]
+}

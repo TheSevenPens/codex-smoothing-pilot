@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-15T12:30:26.669Z",
+  "checks": [
+    "Static load /",
+    "Static load /codex-smoothing-pilot/",
+    "Independent settings in shell and across reload",
+    "Last contact endpoint; release coordinates ignored",
+    "Pressure changes raster diameter",
+    "Undo and redo through shell shortcuts",
+    "Cancellation finishes last contact",
+    "Pulled string tether visibly rendered",
+    "Timed corpus replay shows recorded and smoothed paths",
+    "Replay can be stopped",
+    "No browser errors"
+  ],
+  "widths": [
+    6,
+    20
+  ],
+  "pass": true
+}

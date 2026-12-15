@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {Smoother,Brushes,processStroke,distance,metrics} from '../src/smoothing.js';
+import {decodeTake} from '../src/corpus.js';
+const line=(speed=100,hz=200,seconds=3)=>Array.from({length:seconds*hz+1},(_,i)=>({x:speed*i/hz,y:0,t:i*1000/hz,p:.5}));
+const rms=values=>Math.sqrt(values.reduce((a,v)=>a+v*v,0)/values.length);
+const checks={
+ SF1(fault){for(const mode of ['filter','string']){const input=line(100).map((p,i)=>({...p,y:Math.sin(i)*4}));const out=processStroke(input,{position:0,pressure:0,mode},fault);input.forEach((p,i)=>{assert.equal(out[i].x,p.x);assert.equal(out[i].y,p.y);assert.equal(out[i].p,p.p);});}},
+ SF2(fault){const input=line(40).map(p=>({...p,y:3*Math.sin(p.t/1000*Math.PI*2*7)}));let before=Infinity;const values=[];for(const position of [0,30,80]){const out=processStroke(input,{position,pressure:0},fault).slice(200,-1);const error=rms(out.map(p=>p.y));assert.ok(error<before,'wobble must decrease with strength');before=error;values.push(error);}assert.ok(before<.6,'steady wobble RMS below 0.6 px');return values;},
+ SF3(fault){const table=[];for(const speed of [40,200,800]){const row=[];for(const position of [10,40,80]){const input=line(speed);const s=new Smoother({position},fault);let out;for(const p of input)out=s.push(p);row.push(metrics(input.at(-1),out,input.at(-2),fault).lag);}assert.ok(row[0]<row[1]&&row[1]<row[2]);table.push(row);}for(let i=0;i<3;i++)assert.ok(table[0][i]<table[1][i]&&table[1][i]<table[2][i],'lag must grow with speed');return {speeds:[40,200,800],strengths:[10,40,80],lagPx:table};},
+ SF4(fault){for(const position of [10,40,80]){const a=processStroke(line(120,100),{position},fault),b=processStroke(line(120,200),{position},fault);for(let i=0;i<a.length-1;i++)assert.ok(distance(a[i],b[i*2])<1e-8,'100 and 200 Hz paths differ');
+ const times=[0,2,17,17,31,70,199,201,800,1600,3000];const uneven=times.map(t=>({t,x:t*.12,y:0,p:.5}));const out=processStroke(uneven,{position},fault);for(let i=0;i<out.length-1;i++){const t=out[i].t,tau=position*1.5;assert.ok(Math.abs(out[i].x-.12*(t-tau*(1-Math.exp(-t/tau))))<1e-8,'uneven timestamps differ');}}},
+ SF5(fault){const input=line().map((p,i)=>({...p,p:i%2?.25:.05}));const out=processStroke(input,{position:0,pressure:70},fault);input.forEach((p,i)=>assert.equal(p.x,out[i].x));const delta=a=>rms(a.slice(200).map((p,i)=>i? p.p-a[199+i].p:0));assert.ok(delta(out.slice(0,-1))<delta(input)/2);},
+ SF6(fault){const b=new Brushes(fault);b.set('position',13);b.set('pressure',28);b.select('eraser');b.set('position',79);b.set('pressure',62);b.select('round');assert.deepEqual([b.value.position,b.value.pressure],[13,28]);b.select('eraser');assert.deepEqual([b.value.position,b.value.pressure],[79,62]);},
+ SF7(fault){for(const mode of ['filter','string']){const recorded=line(800,100,.2);const input=recorded.slice(0,-1);const out=processStroke(input,{position:90,mode},fault);assert.equal(distance(out.at(-1),input.at(-1)),0,'finish must reach last received contact after a lost report');assert.ok(distance(out.at(-1),recorded.at(-1))>0,'missing contact cannot be recovered');}},
+ SF8(fault){const input=Array.from({length:81},(_,i)=>({t:i*5,x:i<=40?i*3:120+(i-40)*3,y:Math.abs(i-40)*3,p:.5}));const out=processStroke(input,{position:6,pressure:20},fault);const error=Math.min(...out.map(p=>distance(p,{x:120,y:0})));assert.ok(error<6,`corner error ${error} must be below 6 px`);return error;}
+};
+const faults={SF1:'neverOff',SF2:'noEffect',SF3:'timeLag',SF4:'sampleRate',SF5:'coupled',SF6:'globalBrush',SF7:'shortEnd',SF8:'roundCorner'};
+const results={date:new Date().toISOString(),checks:{}};
+for(const [id,check]of Object.entries(checks)){const detail=check('');let message='';try{check(faults[id]);}catch(e){if(e.code!=='ERR_ASSERTION')throw e;message=e.message;}assert.ok(message,`${id} did not catch ${faults[id]}`);results.checks[id]={pass:true,fault:faults[id],faultCaught:true,assertion:message,detail};console.log(`${id} PASS; ${faults[id]} caught`);}
+results.corpus=[];
+for(const entry of JSON.parse(fs.readFileSync('data/catalog.json'))){const take=JSON.parse(fs.readFileSync('data/'+entry.file));const strokes=decodeTake(take);for(const input of strokes)for(const mode of ['filter','string'])for(const strength of [0,30,100]){const out=processStroke(input,{position:strength,pressure:strength,mode});assert.equal(distance(out.at(-1),input.at(-1)),0);for(let i=0;i<input.length;i++){for(const k of ['x','y','p','t'])assert.ok(Number.isFinite(out[i][k]));if(!strength)assert.deepEqual([out[i].x,out[i].y,out[i].p],[input[i].x,input[i].y,input[i].p]);if(mode==='string')assert.ok(distance(input[i],out[i])<=strength/2+1e-7);}}
+ results.corpus.push({file:entry.file,strokes:strokes.length,pass:true});}
+fs.mkdirSync('results',{recursive:true});fs.writeFileSync('results/smoothing.json',JSON.stringify(results,null,2)+'\n');

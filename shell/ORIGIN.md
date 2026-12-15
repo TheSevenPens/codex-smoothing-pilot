@@ -1,0 +1,1 @@
+Unmodified shell src (excluding demo-app.js and gallery.js) and spec JSON from TheSevenPens/devnotes commit de6cbdcf5f875b9e1fd7f788d95e86a08276bc2b. Conformance checks copied to tests; only browser launch configured for installed Chromium. No reference app implementation consulted.
